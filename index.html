@@ -1,0 +1,325 @@
+- A background image  
+- Navigation bar  
+- Video section  
+- Text descriptions & various sections  
+- Call-to-action buttons  
+- Headers & footers  
+
+Simply copy-paste this into an `.html` file and open it in your browser!
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AutoParts Hub - Buy Car Spare Parts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Fonts for style -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+    body {
+      background: linear-gradient(rgba(20,22,33,0.8),rgba(20,22,33,0.85)), 
+        url("https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=1500&q=80") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      width: 100%;
+      background: rgba(10,10,26, 0.8);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #50fa7b;
+      text-shadow: 0 1px 4px #2228;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #50fa7b;
+    }
+    header.hero {
+      text-align: center;
+      padding: 5rem 2rem 2.5rem 2rem;
+    }
+    header.hero h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    header.hero p {
+      font-size: 1.2rem;
+      color: #e0e0e0;
+      margin-bottom: 2rem;
+      max-width: 700px;
+      margin-inline: auto;
+      text-shadow: 0 2px 8px #111a;
+    }
+    .cta-btn {
+      background: linear-gradient(90deg, #50fa7b 30%, #1ad1b9 100%);
+      color: #101015;
+      font-weight: 700;
+      padding: 0.9rem 2.2rem;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 24px 0 #0005;
+      margin-top: 0.6rem;
+      transition: background 0.15s, color 0.15s;
+    }
+    .cta-btn:hover { background: #1ad1b9; color: #fff;}
+
+    section {
+      padding: 3.2rem 2rem;
+      max-width: 1050px;
+      margin: auto;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+      color: #50fa7b;
+      text-align: center;
+    }
+    .parts-list {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-top: 1.5rem;
+    }
+    .part-item {
+      background: rgba(26, 30, 48, 0.82);
+      border-radius: 18px;
+      padding: 1.4rem 1rem 1.7rem 1rem;
+      text-align: center;
+      box-shadow: 0 8px 28px 0 #0005;
+      transition: transform 0.18s, box-shadow 0.2s;
+    }
+    .part-item:hover { 
+      transform: translateY(-7px) scale(1.04); 
+      box-shadow: 0 12px 38px 0 #2228;
+    }
+    .part-img {
+      width: 78px; 
+      height: 78px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    .part-title {
+      font-size: 1.13rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .part-desc {
+      font-size: 0.97rem;
+      min-height: 36px;
+      color: #bfffc8;
+      margin-bottom: 1rem;
+    }
+    .buy-btn {
+      background: #1ad1b9;
+      color: #232424;
+      border: none;
+      border-radius: 14px;
+      padding: 0.6rem 1.3rem;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.12s;
+    }
+    .buy-btn:hover { background: #50fa7b; color: #272a29;}
+    /* VIDEO SECTION */
+    .video-section {
+      margin: 0 auto 4rem auto;
+      text-align: center;
+      background: rgba(30,30,35,0.67);
+      padding: 2rem 1rem 2.5rem 1rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 50px 0 #0006;
+      width: min(720px, 98%);
+    }
+    .video-section video {
+      width: 90%;
+      border-radius: 18px;
+      margin-top: 1rem;
+      box-shadow: 0 2px 18px 0 #1117;
+    }
+    .footer {
+      margin-top: auto;
+      background: rgba(12,15,24,0.85);
+      text-align: center;
+      padding: 2rem 1rem 1.2rem 1rem;
+      font-size: 1rem;
+      color: #bfffc8a8;
+      letter-spacing: 1px;
+    }
+    /* Responsive */
+    @media (max-width: 700px) {
+      header.hero h1 { font-size: 2rem;}
+      section { padding: 2rem 0.5rem;}
+      .section-title { font-size: 1.3rem;}
+      .footer { font-size: 0.95rem;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-logo">AutoParts Hub</div>
+    <div class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#how">How It Works</a>
+      <a href="#review">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1>Quality Car Parts Delivered Fast</h1>
+    <p>Looking for authentic car spare parts? 🚘 Find anything you need for your car in seconds. Fast shipping, secure payments, and expert support—right here at <b>AutoParts Hub</b>.</p>
+    <button class="cta-btn" onclick="scrollToShop()">Shop Now</button>
+  </header>
+  <!-- Video Section -->
+  <section class="video-section" id="how">
+    <div class="section-title">How It Works</div>
+    <p>See how quickly you can find and order the spare parts you need with AutoParts Hub.</p>
+    <video controls poster="https://images.unsplash.com/photo-1511296265585-cb9d220bced6?auto=format&fit=crop&w=800&q=80">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </section>
+  <!-- Shop Section -->
+  <section id="shop">
+    <div class="section-title">Featured Spare Parts</div>
+    <div class="parts-list" id="parts-list">
+      <!-- Parts dynamically inserted here -->
+    </div>
+  </section>
+  <!-- Reviews Section -->
+  <section id="review">
+    <div class="section-title">Customer Reviews</div>
+    <div style="display:flex; flex-wrap:wrap; gap:1.9rem; justify-content:center; margin-top:1.2rem;">
+      <div style="flex:1 1 250px; max-width:300px; background:#252a34bb; border-radius:16px; padding:1.3rem;">
+        <span style="color:#50fa7b;font-size:1.4rem;">★★★★★</span>
+        <div style="margin-top:0.9rem; color:#fff;">
+          "Super easy and fast! Got my brake pads in 2 days. Will buy again!"
+        </div>
+        <div style="margin-top:.5rem;font-size:0.95rem;color:#bfffc8;">– Alex D.</div>
+      </div>
+      <div style="flex:1 1 250px; max-width:300px; background:#252a34bb; border-radius:16px; padding:1.3rem;">
+        <span style="color:#50fa7b;font-size:1.4rem;">★★★★★</span>
+        <div style="margin-top:0.9rem;color:#fff;">
+          "Clear descriptions, real photos, perfect fit. Customer support rocks."
+        </div>
+        <div style="margin-top:.5rem;font-size:0.95rem;color:#bfffc8;">– Priya S.</div>
+      </div>
+      <div style="flex:1 1 250px; max-width:300px; background:#252a34bb; border-radius:16px; padding:1.3rem;">
+        <span style="color:#50fa7b;font-size:1.4rem;">★★★★★</span>
+        <div style="margin-top:0.9rem;color:#fff;">
+          "My new favorite auto parts store. Great interface & fast shipping."
+        </div>
+        <div style="margin-top:.5rem;font-size:0.95rem;color:#bfffc8;">– Luca V.</div>
+      </div>
+    </div>
+  </section>
+  <!-- Contact / Footer -->
+  <footer class="footer" id="contact">
+    <b>AutoParts Hub</b> &copy; 2024 |
+    <span style="color:rgba(80,250,120,0.82);">support@autopartshub.com</span> <br>
+    Your one-stop shop for premium car spare parts! 🚗🔧
+  </footer>
+  <script>
+    // SPA-Like Smooth Scroll
+    document.querySelectorAll('nav .nav-links a').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const id = this.getAttribute('href');
+        if (id.startsWith("#")) {
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    function scrollToShop() {
+      document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+    }
+    // PARTS DATA
+    const parts = [
+      {
+        title: "Premium Brake Pads",
+        desc: "High-durability ceramic pads for smooth, noise-free stops.",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80",
+      },
+      {
+        title: "Engine Oil Filter",
+        desc: "OEM fit with advanced filtration for all engines.",
+        img: "https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=600&q=80",
+      },
+      {
+        title: "LED Headlight Kit",
+        desc: "Upgrade for brighter, energy-efficient night driving.",
+        img: "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=600&q=80",
+      },
+      {
+        title: "All-Season Wiper Blades",
+        desc: "Long-life silicone blades, streak-free in all conditions.",
+        img: "https://images.unsplash.com/photo-1430026996702-608b84ce9281?auto=format&fit=crop&w=600&q=80",
+      },
+      {
+        title: "Performance Air Filter",
+        desc: "Boost horsepower & efficiency. Easy drop-in replacement.",
+        img: "https://images.unsplash.com/photo-1509440159598-c97d881136ba?auto=format&fit=crop&w=600&q=80",
+      },
+      {
+        title: "Spark Plug Set",
+        desc: "Iridium-tipped for longer life and better starts.",
+        img: "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80",
+      }
+    ];
+    // Render parts
+    const container = document.getElementById('parts-list');
+    parts.forEach((part, idx) => {
+      const div = document.createElement('div');
+      div.className = "part-item";
+      div.innerHTML = `
+        <img class="part-img" src="${part.img}" loading="lazy" alt="${part.title}"/>
+        <div class="part-title">${part.title}</div>
+        <div class="part-desc">${part.desc}</div>
+        <button class="buy-btn" onclick="alert('Added to cart: ${part.title}')">Buy Now</button>
+      `;
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>
